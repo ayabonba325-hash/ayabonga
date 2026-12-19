@@ -1,1 +1,478 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d16">
+
+<title>A Question For Thembalami ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #713b52 0%, transparent 55%),
+    linear-gradient(145deg,#100710,#291322,#100710);
+  color: #f8e8dc;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+/* LIVE BACKGROUND */
+
+#background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: .4;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.orb1 {
+  width: 250px;
+  height: 250px;
+  background: #a64d76;
+  top: 5%;
+  left: -80px;
+}
+
+.orb2 {
+  width: 300px;
+  height: 300px;
+  background: #b78b58;
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -5s;
+}
+
+.orb3 {
+  width: 180px;
+  height: 180px;
+  background: #8b426d;
+  top: 45%;
+  right: 5%;
+  animation-delay: -8s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0,0) scale(1);
+  }
+  to {
+    transform: translate(50px,-45px) scale(1.3);
+  }
+}
+
+.card {
+  width: 90%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px 25px;
+  text-align: center;
+  border: 1px solid #b99a70;
+  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    rgba(66,35,51,.94),
+    rgba(23,13,22,.96)
+  );
+  box-shadow: 0 20px 70px #0009;
+  position: relative;
+  z-index: 2;
+  animation: appear 1.2s ease;
+  backdrop-filter: blur(14px);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.top-label {
+  color: #d8b77f;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.heart {
+  font-size: 60px;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.15); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #e9c895;
+  font-size: 34px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.intro {
+  color: #fff0e7;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+.description {
+  color: #d6c0ca;
+  font-size: 13px;
+  line-height: 2;
+  margin: 15px 0;
+}
+
+.question {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  line-height: 1.5;
+  color: #f3d7b0;
+  margin: 25px 0;
+}
+
+.joke {
+  font-size: 11px;
+  color: #c9a8b8;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  min-height: 55px;
+}
+
+button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#yes {
+  color: #20121a;
+  background: linear-gradient(135deg,#e8c99b,#b68b60);
+}
+
+#no {
+  color: #fff;
+  background: #604052;
+  transition: transform .2s ease;
+}
+
+.music {
+  margin-top: 25px;
+  color: #d8b77f;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#result {
+  display: none;
+}
+
+#result h1 {
+  font-size: 30px;
+}
+
+.love-message {
+  color: #f4e0e8;
+  font-size: 13px;
+  line-height: 2.1;
+  margin-top: 20px;
+}
+
+.signature {
+  margin-top: 25px;
+  color: #e8c99b;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+/* FLOATING ROSE PETALS AND GOLD PARTICLES */
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .9;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+
+<div id="background">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+
+<!-- PROPOSAL SCREEN -->
+
+<div class="card" id="main">
+
+  <div class="top-label">
+    A LITTLE QUESTION FROM THE HEART
+  </div>
+
+  <div class="heart">❤️</div>
+
+  <h1>Hey, Thembalami</h1>
+
+  <div class="intro">This is Ayabonga.</div>
+
+  <p class="description">
+    I could have written a long paragraph,
+    bought you flowers or made a speech...
+    but I decided to do something different.
+  </p>
+
+  <div class="question">
+    Will you be my girlfriend?
+  </div>
+
+  <p class="joke">
+    Choose wisely. I've already invested
+    emotionally. 😂
+  </p>
+
+  <div class="buttons">
+    <button id="yes" onclick="sayYes()">
+      YES, I WILL ❤️
+    </button>
+
+    <button id="no">
+      NO 🥺
+    </button>
+  </div>
+
+  <div class="music" onclick="toggleMusic()">
+    ♪ <span id="musicText">PLAY OUR MUSIC</span>
+  </div>
+
+</div>
+
+
+<!-- ACCEPTANCE SCREEN -->
+
+<div class="card" id="result">
+
+  <div class="top-label">
+    THE BEGINNING OF SOMETHING BEAUTIFUL
+  </div>
+
+  <div class="heart">💍</div>
+
+  <h1>She said YES!</h1>
+
+  <p class="love-message">
+    Thembalami... 🥹❤️
+
+    <br><br>
+
+    I don't know what the future holds,
+    but I know I'd love to create beautiful
+    memories with you.
+
+    <br><br>
+
+    I want to be someone who makes you laugh
+    when life gets difficult, someone you can
+    talk to without pretending, and someone
+    who reminds you that you're special.
+
+    <br><br>
+
+    I cannot promise that every day will be
+    perfect, but I can promise that I'll
+    value what we're building together.
+
+    <br><br>
+
+    So here's to us, to new memories,
+    silly arguments, endless laughter
+    and a beautiful journey.
+
+    <br><br>
+
+    Thank you for choosing me. ❤️
+  </p>
+
+  <div class="signature">
+    Yours truly,<br>
+    Ayabonga. ❤️
+  </div>
+
+</div>
+
+
+<audio id="backgroundMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// BACKGROUND MUSIC
+
+const music = document.getElementById("backgroundMusic");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      document.getElementById("musicText").innerText =
+        "MUSIC PLAYING ♫";
+    }).catch(() => {
+      alert("Please upload music.mp3 to your repository.");
+    });
+  } else {
+    music.pause();
+    document.getElementById("musicText").innerText =
+      "PLAY OUR MUSIC";
+  }
+}
+
+
+// NO BUTTON
+
+const no = document.getElementById("no");
+
+function moveNo() {
+  const x = Math.random() * 160 - 80;
+  const y = Math.random() * 120 - 60;
+  no.style.transform = `translate(${x}px,${y}px)`;
+}
+
+no.addEventListener("mouseover", moveNo);
+
+no.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  moveNo();
+});
+
+
+// YES BUTTON
+
+function sayYes() {
+
+  document.getElementById("main").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  music.play().catch(() => {});
+
+  for (let i = 0; i < 70; i++) {
+    setTimeout(createParticle, i * 70);
+  }
+
+  localStorage.setItem("thembalamiAccepted", "YES");
+
+  const phone = "";
+
+  if (phone !== "") {
+    const message = "THEMBALAMI SAID YES! ❤️🥹";
+
+    setTimeout(() => {
+      window.open(
+        "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(message),
+        "_blank"
+      );
+    }, 1200);
+  }
+}
+
+
+// CONTINUOUS LIVE PARTICLES
+
+function createParticle() {
+
+  const particle = document.createElement("div");
+
+  particle.className = "particle";
+
+  const decorations = [
+    "🌹","✨","♡","💗","✧","❤️"
+  ];
+
+  particle.innerHTML =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  particle.style.left = Math.random() * 100 + "vw";
+
+  particle.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  particle.style.animationDuration =
+    (5 + Math.random() * 7) + "s";
+
+  document.getElementById("background").appendChild(particle);
+
+  setTimeout(() => particle.remove(), 12000);
+}
+
+setInterval(createParticle, 450);
+
+</script>
+
+</body>
+</html>
+ 
